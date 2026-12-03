@@ -1,0 +1,10 @@
+{
+  "apps": [
+    {
+      "id": "dot-dash",
+      "name": "Dot Dash",
+      "version": "1.0",
+      "file": "apps/dot-dash.txt"
+    }
+  ]
+}
