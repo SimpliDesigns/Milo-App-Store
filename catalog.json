@@ -5,6 +5,12 @@
       "name": "Dot Dash",
       "version": "1.0",
       "file": "apps/dot-dash.txt"
+    },
+    {
+      "id": "flappy-bird",
+      "name": "Flappy Bird",
+      "version": "1.0",
+      "file": "apps/flappy-bird.txt"
     }
   ]
 }
