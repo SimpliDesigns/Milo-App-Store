@@ -1,0 +1,179 @@
+{
+  "format": "milo-studio/1",
+  "id": "flappy-milo",
+  "name": "Flappy Bird",
+  "bg": "#173b4a",
+  "screens": [
+    {
+      "id": "flight",
+      "name": "Flight",
+      "elements": [
+        {
+          "id": "upper0",
+          "name": "upper0",
+          "type": "rect",
+          "x": 360,
+          "y": 0,
+          "w": 42,
+          "h": 180,
+          "color": "#6edda3",
+          "text": "",
+          "size": 20,
+          "value": 0,
+          "hidden": false
+        },
+        {
+          "id": "lower0",
+          "name": "lower0",
+          "type": "rect",
+          "x": 360,
+          "y": 0,
+          "w": 42,
+          "h": 180,
+          "color": "#6edda3",
+          "text": "",
+          "size": 20,
+          "value": 0,
+          "hidden": false
+        },
+        {
+          "id": "upper1",
+          "name": "upper1",
+          "type": "rect",
+          "x": 585,
+          "y": 0,
+          "w": 42,
+          "h": 180,
+          "color": "#6edda3",
+          "text": "",
+          "size": 20,
+          "value": 0,
+          "hidden": false
+        },
+        {
+          "id": "lower1",
+          "name": "lower1",
+          "type": "rect",
+          "x": 585,
+          "y": 0,
+          "w": 42,
+          "h": 180,
+          "color": "#6edda3",
+          "text": "",
+          "size": 20,
+          "value": 0,
+          "hidden": false
+        },
+        {
+          "id": "bird",
+          "name": "bird",
+          "type": "shape",
+          "x": 134,
+          "y": 200,
+          "w": 32,
+          "h": 26,
+          "color": "#ffcc58",
+          "text": "",
+          "size": 20,
+          "value": 0,
+          "hidden": false
+        },
+        {
+          "id": "wing",
+          "name": "wing",
+          "type": "shape",
+          "x": 126,
+          "y": 203,
+          "w": 17,
+          "h": 12,
+          "color": "#f78b43",
+          "text": "",
+          "size": 20,
+          "value": 0,
+          "hidden": false
+        },
+        {
+          "id": "beak",
+          "name": "beak",
+          "type": "rect",
+          "x": 152,
+          "y": 203,
+          "w": 12,
+          "h": 6,
+          "color": "#ff844b",
+          "text": "",
+          "size": 20,
+          "value": 0,
+          "hidden": false
+        },
+        {
+          "id": "eye",
+          "name": "eye",
+          "type": "shape",
+          "x": 141,
+          "y": 196,
+          "w": 6,
+          "h": 6,
+          "color": "#152936",
+          "text": "",
+          "size": 20,
+          "value": 0,
+          "hidden": false
+        },
+        {
+          "id": "score",
+          "name": "score",
+          "type": "counter",
+          "x": 206,
+          "y": 65,
+          "w": 100,
+          "h": 45,
+          "color": "#ffffff",
+          "text": "",
+          "size": 35,
+          "value": 0,
+          "hidden": false
+        },
+        {
+          "id": "prompt",
+          "name": "prompt",
+          "type": "button",
+          "x": 206,
+          "y": 280,
+          "w": 205,
+          "h": 46,
+          "color": "#d5ffee",
+          "text": "Tap to fly",
+          "size": 20,
+          "value": 0,
+          "hidden": false
+        }
+      ]
+    }
+  ],
+  "scripts": [],
+  "flight": {
+    "bird": "bird",
+    "parts": [
+      "wing",
+      "beak",
+      "eye"
+    ],
+    "pipes": [
+      [
+        "upper0",
+        "lower0"
+      ],
+      [
+        "upper1",
+        "lower1"
+      ]
+    ],
+    "score": "score",
+    "prompt": "prompt",
+    "gravity": 790,
+    "flap": 278,
+    "speed": 109,
+    "gap": 128
+  }
+}
