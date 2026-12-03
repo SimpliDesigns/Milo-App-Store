@@ -1,0 +1,55 @@
+
+name: Milo Mini Auto Catalog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/**"
+      - ".github/workflows/update-catalog.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Build app catalog
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          apps = []
+          for path in sorted(Path("apps").glob("*.txt")):
+              name = path.stem.replace("-", " ").title()
+              apps.append({
+                  "id": path.stem,
+                  "name": name,
+                  "version": "1.0",
+                  "file": path.as_posix()
+              })
+
+          with open("catalog.json", "w") as f:
+              json.dump({"apps": apps}, f, indent=2)
+              f.write("\n")
+
+          print(f"Found {len(apps)} Milo Mini apps")
+          PY
+
+      - name: Save catalog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Milo Mini app catalog"
+            git push
+          fi
