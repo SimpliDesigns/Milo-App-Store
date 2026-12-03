@@ -1,0 +1,39 @@
+# Milo Mini declarative game format v1
+# Requires MiloOS game interpreter supporting milo-mini-game-v1.
+# Not a native ESP32 executable.
+[app]
+id=dot-dash
+name=Dot Dash
+version=1.0.0
+screen=round
+accent=#59E5FF
+
+[game]
+type=rapid_tap
+length_ms=10000
+start_label=START
+end_title=TIME'S UP!
+end_score_label=DOTS TAPPED
+retry_label=PLAY AGAIN
+score_per_hit=1
+
+[target]
+shape=circle
+diameter_px=48
+color=#59E5FF
+spawn=random
+# Coordinates are relative to screen center; safe radius keeps dot within round display.
+max_center_radius_percent=62
+avoid_hud=true
+move_after_hit=true
+
+[hud]
+show_timer=true
+show_score=true
+timer_decimals=1
+
+[audio]
+start_music=arcade_cheerful
+hit_sound=pop_high
+finish_sound=success_chime
+music_stop_on_finish=true
