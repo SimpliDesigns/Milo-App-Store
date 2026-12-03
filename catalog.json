@@ -11,6 +11,12 @@
       "name": "Flappy Bird",
       "version": "1.0",
       "file": "apps/flappy-bird.txt"
+    },
+    {
+      "id": "orbit-rush",
+      "name": "Orbit Rush",
+      "version": "1.0",
+      "file": "apps/orbit-rush.txt"
     }
   ]
 }
