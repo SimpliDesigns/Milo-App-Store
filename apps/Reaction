@@ -1,0 +1,158 @@
+{
+  "format": "milo-studio/1",
+  "id": "8ceea940-7642-4e3b-8aa5-d829f94eb6cc",
+  "name": "Reaction",
+  "bg": "#10191e",
+  "screens": [
+    {
+      "id": "0eb693ed-3530-4396-a1a4-b00e957e9ecb",
+      "name": "Home",
+      "elements": [
+        {
+          "id": "17941f58-97e6-40eb-af8c-bed7c23bfff3",
+          "type": "counter",
+          "name": "Counter",
+          "text": "Score",
+          "x": 206,
+          "y": 80,
+          "w": 110,
+          "h": 60,
+          "size": 44,
+          "color": "#ffffff",
+          "value": 0,
+          "hidden": false
+        },
+        {
+          "id": "7ca74e7b-605b-4906-b3a9-a7fe97506bbf",
+          "type": "shape",
+          "name": "Circle",
+          "text": "Circle",
+          "x": 206,
+          "y": 206,
+          "w": 100,
+          "h": 100,
+          "size": 18,
+          "color": "#8af4da",
+          "value": 0,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "id": "00bbfefa-c55e-40f8-b2c8-f6dafd9c45ea",
+      "name": "Post-game screen",
+      "elements": [
+        {
+          "id": "739b3323-250f-45a7-bd9d-0ef43a8d25a5",
+          "type": "counter",
+          "name": "Score-Counter",
+          "text": "Score",
+          "x": 206,
+          "y": 206,
+          "w": 412,
+          "h": 220,
+          "size": 176,
+          "color": "#82ed9a",
+          "value": 0,
+          "hidden": false,
+          "motion": "still"
+        }
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "id": "2dda7ad0-b501-4bf3-af06-4f975385a55d",
+      "screen": "0eb693ed-3530-4396-a1a4-b00e957e9ecb",
+      "event": "tap",
+      "target": "7ca74e7b-605b-4906-b3a9-a7fe97506bbf",
+      "blocks": [
+        {
+          "op": "moveX",
+          "target": "7ca74e7b-605b-4906-b3a9-a7fe97506bbf",
+          "arg": "random(-150,150)"
+        },
+        {
+          "op": "moveY",
+          "target": "7ca74e7b-605b-4906-b3a9-a7fe97506bbf",
+          "arg": "random(-150,150)"
+        },
+        {
+          "op": "sound",
+          "target": "",
+          "arg": "spark"
+        },
+        {
+          "op": "add",
+          "target": "739b3323-250f-45a7-bd9d-0ef43a8d25a5",
+          "arg": "1"
+        }
+      ]
+    },
+    {
+      "id": "423b9938-2ba4-4d21-a6ee-0c3b57073284",
+      "screen": "0eb693ed-3530-4396-a1a4-b00e957e9ecb",
+      "event": "tick",
+      "target": "17941f58-97e6-40eb-af8c-bed7c23bfff3",
+      "blocks": [
+        {
+          "op": "add",
+          "target": "17941f58-97e6-40eb-af8c-bed7c23bfff3",
+          "arg": "-1"
+        }
+      ]
+    },
+    {
+      "id": "cdf4264c-2203-4ea3-8d5b-9dde407d6030",
+      "screen": "0eb693ed-3530-4396-a1a4-b00e957e9ecb",
+      "event": "start",
+      "target": "17941f58-97e6-40eb-af8c-bed7c23bfff3",
+      "blocks": [
+        {
+          "op": "set",
+          "target": "17941f58-97e6-40eb-af8c-bed7c23bfff3",
+          "arg": "10"
+        }
+      ]
+    },
+    {
+      "id": "1f56faf6-52ad-41d2-9b97-88c0bf9aa69f",
+      "screen": "0eb693ed-3530-4396-a1a4-b00e957e9ecb",
+      "event": "tick",
+      "target": "17941f58-97e6-40eb-af8c-bed7c23bfff3",
+      "blocks": [
+        {
+          "op": "equal",
+          "target": "17941f58-97e6-40eb-af8c-bed7c23bfff3",
+          "arg": "0"
+        },
+        {
+          "op": "toggle",
+          "target": "17941f58-97e6-40eb-af8c-bed7c23bfff3",
+          "arg": "1"
+        },
+        {
+          "op": "toggle",
+          "target": "7ca74e7b-605b-4906-b3a9-a7fe97506bbf",
+          "arg": "1"
+        },
+        {
+          "op": "screen",
+          "target": "00bbfefa-c55e-40f8-b2c8-f6dafd9c45ea",
+          "arg": "1"
+        },
+        {
+          "op": "animate",
+          "target": "739b3323-250f-45a7-bd9d-0ef43a8d25a5",
+          "arg": "pulse"
+        }
+      ]
+    }
+  ],
+  "logo": {
+    "mode": "icon",
+    "icon": "Bolt",
+    "strokes": []
+  },
+  "assets": []
+}
