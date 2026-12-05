@@ -11,6 +11,12 @@
       "name": "Flappy Bird",
       "version": "1.0",
       "file": "apps/flappy-bird.txt"
+    },
+    {
+      "id": "reaction-game",
+      "name": "Reaction Game",
+      "version": "1.0",
+      "file": "apps/reaction-game.txt"
     }
   ]
 }
